@@ -32,6 +32,8 @@ const elements = {
   taskNotes: $("#task-notes"),
   taskAttachments: $("#task-attachments"),
   attachmentList: $("#attachment-list"),
+  closeTaskDialogButton: $("#close-task-dialog-button"),
+  cancelTaskButton: $("#cancel-task-button"),
   reportType: $("#report-type"),
   reportDate: $("#report-date"),
   reportPanel: $("#report-panel"),
@@ -801,6 +803,8 @@ function wireEvents() {
   });
 
   elements.newTaskButton.addEventListener("click", () => openTaskDialog());
+  elements.closeTaskDialogButton.addEventListener("click", () => elements.dialog.close());
+  elements.cancelTaskButton.addEventListener("click", () => elements.dialog.close());
   elements.form.addEventListener("submit", saveTaskFromForm);
   elements.taskAttachments.addEventListener("change", async () => {
     const attachments = await filesToAttachments(elements.taskAttachments.files);
