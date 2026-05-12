@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bullet Journal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">BJ</div>
+          <div>
+            <h1>Bullet Journal</h1>
+            <p>Projects, goals, and useful momentum.</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Main views">
+          <button class="nav-tab is-active" data-view="journal">Journal</button>
+          <button class="nav-tab" data-view="history">History</button>
+          <button class="nav-tab" data-view="reports">Reports</button>
+          <button class="nav-tab" data-view="storage">Storage</button>
+        </nav>
+
+        <section class="sidebar-panel">
+          <label for="selected-date">Daily page</label>
+          <input id="selected-date" type="date" />
+          <button id="today-button" class="ghost-button">Today</button>
+        </section>
+
+        <section class="sidebar-panel compact">
+          <span class="metric-label">Local storage</span>
+          <strong id="storage-short">Checking...</strong>
+          <div class="meter">
+            <span id="storage-meter"></span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section id="journal-view" class="view is-active">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Today and placeholders</p>
+              <h2 id="journal-title">Daily to-do</h2>
+            </div>
+            <button id="new-task-button" class="primary-button">Add task</button>
+          </header>
+
+          <div class="section-grid">
+            <section class="task-column" data-section="daily">
+              <div class="column-heading">
+                <h3>Daily to-do</h3>
+                <span id="daily-count">0</span>
+              </div>
+              <div id="daily-list" class="task-list"></div>
+            </section>
+
+            <section class="task-column" data-section="weekly">
+              <div class="column-heading">
+                <h3>Weekly placeholder</h3>
+                <span id="weekly-count">0</span>
+              </div>
+              <div id="weekly-list" class="task-list"></div>
+            </section>
+
+            <section class="task-column" data-section="monthly">
+              <div class="column-heading">
+                <h3>Monthly placeholder</h3>
+                <span id="monthly-count">0</span>
+              </div>
+              <div id="monthly-list" class="task-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="history-view" class="view">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Past activity</p>
+              <h2>History</h2>
+            </div>
+            <button id="export-json-button" class="ghost-button">Export backup</button>
+          </header>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <section id="reports-view" class="view">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Completion and movement</p>
+              <h2>Reports</h2>
+            </div>
+            <div class="button-row">
+              <button id="download-report-button" class="ghost-button">Save report file</button>
+              <button id="print-report-button" class="primary-button">Export PDF</button>
+            </div>
+          </header>
+          <div class="report-controls">
+            <label>
+              Report type
+              <select id="report-type">
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </label>
+            <label>
+              Ending date
+              <input id="report-date" type="date" />
+            </label>
+          </div>
+          <div id="report-panel" class="report-panel"></div>
+        </section>
+
+        <section id="storage-view" class="view">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Free storage controls</p>
+              <h2>Storage management</h2>
+            </div>
+            <label class="file-import">
+              Import backup
+              <input id="import-json-input" type="file" accept="application/json" />
+            </label>
+          </header>
+          <div class="storage-grid">
+            <section class="storage-card">
+              <h3>Usage</h3>
+              <p id="storage-detail">Checking browser storage...</p>
+              <div class="meter large">
+                <span id="storage-meter-large"></span>
+              </div>
+            </section>
+            <section class="storage-card">
+              <h3>Cleanup</h3>
+              <p>Delete completed and crossed tasks older than a selected age. Active tasks are preserved.</p>
+              <div class="button-row wrap">
+                <button class="danger-button" data-cleanup-days="30">Older than 30 days</button>
+                <button class="danger-button" data-cleanup-days="90">Older than 90 days</button>
+                <button class="danger-button" data-cleanup-days="180">Older than 180 days</button>
+              </div>
+            </section>
+            <section class="storage-card">
+              <h3>About storage</h3>
+              <p>This GitHub Pages version stores data in this browser only. Use Export backup before clearing browser data or switching devices.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="task-dialog">
+      <form method="dialog" id="task-form" class="task-form">
+        <header>
+          <h2 id="dialog-title">Add task</h2>
+          <button value="cancel" class="icon-button" aria-label="Close">x</button>
+        </header>
+
+        <input id="task-id" type="hidden" />
+        <label>
+          Task
+          <input id="task-title" type="text" required maxlength="160" placeholder="Draft weekly research update" />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Section
+            <select id="task-section">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </label>
+          <label>
+            Target date
+            <input id="task-target-date" type="date" />
+          </label>
+        </div>
+
+        <label>
+          Markdown notes
+          <textarea id="task-notes" rows="7" placeholder="- Context&#10;- Links&#10;- Decisions"></textarea>
+        </label>
+
+        <label>
+          Attachments
+          <input id="task-attachments" type="file" multiple />
+        </label>
+        <div id="attachment-list" class="attachment-list"></div>
+
+        <footer>
+          <button value="cancel" class="ghost-button">Cancel</button>
+          <button id="save-task-button" value="default" class="primary-button">Save task</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <template id="empty-template">
+      <div class="empty-state">Nothing here yet.</div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
